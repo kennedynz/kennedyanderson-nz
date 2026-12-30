@@ -1,0 +1,38 @@
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--k:#0d0d0e;--hi:#e6ff3a;--big:Anton,Impact,"Arial Narrow Bold",sans-serif;--ease:cubic-bezier(.6,.05,.2,1)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--k);color:var(--k);font:17px/1.45 Instrument,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a,button{color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}.in :focus-visible{outline-color:var(--k)}[tabindex="-1"]:focus{outline:0}
+.mag{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;perspective:1500px}
+
+/* the cover */
+.cv{position:absolute;inset:0;z-index:2;color:#fff;background:var(--k);display:flex;flex-direction:column;transform-origin:0 50%;backface-visibility:hidden;transition:transform .65s var(--ease),visibility 0s}
+.cv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,#0009 56%,#000d 78%,#000f);pointer-events:none}.cv>:not(img){position:relative;z-index:1}
+.iss{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 0;font-size:14px;font-weight:600}.iss button{min-height:44px;padding:0 0 0 14px;text-decoration:underline;text-underline-offset:3px}
+h1 span{display:inline-block}h1{margin:-4px 14px 0;font:400 100px/1.12 var(--big);letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}.dark :is(h1,.iss){color:var(--k)}
+.low{margin-top:auto;padding:0 16px 10px}
+.lead{display:flex;justify-content:space-between;align-items:center;background:var(--hi);color:var(--k);padding:10px 14px 12px;margin:0 0 12px;rotate:-1.4deg;transition:rotate .2s}.lead:hover{rotate:0deg}.lead small{display:block;font-weight:600;font-size:15px;margin-bottom:2px}.lead b{font:400 35px/1.05 var(--big);text-transform:uppercase}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.lines a{display:block;padding:7px 0;min-height:56px;transition:translate .15s}.lines b{display:block;font:400 clamp(21px,6.3vw,27px)/1.08 var(--big);text-transform:uppercase;white-space:nowrap}.lines span{display:block;font-size:14px;line-height:1.25;font-weight:500}.lines a:hover,.lines a[aria-current]{color:var(--hi);translate:5px 0}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.soc{display:flex;margin-left:-10px}.soc a{display:grid;place-items:center;width:46px;height:46px}svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}.soc svg{width:24px;height:24px}.ar{flex:none;width:27px;height:27px;stroke-width:2.4}
+.bar{width:92px;height:46px;padding:5px 7px;background:#fff}.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px,#000 4px 5px,#fff 5px 9px,#000 9px 12px,#fff 12px 13px)}.bar.scan i{animation:scan .4s}@keyframes scan{50%{box-shadow:0 0 0 5px #ff2b2b}}
+.new img{animation:new .5s}@keyframes new{from{scale:1.07}}
+
+/* the story */
+.in{position:absolute;inset:0;z-index:1;background:#fff;overflow:auto;overscroll-behavior:contain;visibility:hidden;transition:visibility 0s .65s}
+.open .in{visibility:visible;transition:none}.open .cv{transform:rotateY(-104deg);visibility:hidden;transition:transform .65s var(--ease),visibility 0s .65s}
+.hero{display:block;width:100%;height:31vh;height:31svh;min-height:200px;object-fit:cover}
+.bk{position:sticky;z-index:3;top:12px;float:left;display:flex;align-items:center;gap:7px;margin:12px 0 -58px 12px;height:46px;padding:0 17px 0 12px;background:var(--hi);color:var(--k);font-weight:700}.bk svg{width:21px}
+.tx{padding:18px 18px 30px;clear:both}.tx h2{margin:0 0 10px;font:400 clamp(38px,11.4vw,54px)/1.04 var(--big);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}.tx p{margin:0 0 11px;max-width:60ch}
+ul{list-style:none;margin:18px 0 0;padding:0;border-bottom:2px solid}li a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:10px 4px;border-top:2px solid;font-weight:700;font-size:18px;line-height:1.2;transition:padding .15s}li small{display:block;font-weight:500;font-size:15px}li a:hover{padding-left:12px;background:#ededee}li a.big{background:var(--k);color:#fff;border-color:var(--k);padding:13px 16px;min-height:74px;font-size:21px}li a.big:hover{background:var(--hi);color:var(--k)}li a.big i{color:var(--hi)}li a.big:hover i{color:inherit}i{font-style:normal}
+label{display:block;font-weight:700;font-size:18px;margin:18px 0 7px}textarea{display:block;width:100%;min-height:92px;padding:13px;border:2px solid var(--k);border-radius:0;background:#fff;color:var(--k);font:17px/1.4 Instrument,Arial,sans-serif;resize:vertical}textarea::placeholder{color:#66686c}.send{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:62px;padding:0 16px;background:var(--k);color:#fff;font-weight:700;font-size:19px}.send:hover{background:var(--hi);color:var(--k)}.tx .fine{font-size:15px;margin:9px 0 0}
+figure{margin:24px 0 0}figure img{display:block;width:100%;height:auto}figcaption{font-size:15px;margin-top:6px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--hi);padding:18px;font:400 29px/1.05 var(--big);text-transform:uppercase}.next small{display:block;font:600 15px/1.3 Instrument,Arial,sans-serif;text-transform:none}
+
+/* a computer gets the magazine open flat */
+@media(min-width:860px){body{background:#b9bdc1;display:grid;place-items:center}.mag{display:grid;grid-template-columns:9fr 11fr;width:min(94vw,1080px);height:min(92vh,800px);min-height:600px;overflow:visible;filter:drop-shadow(0 26px 34px #0005)}.cv,.in,.open .cv{position:relative;inset:auto;transform:none;visibility:visible;height:100%;min-height:0;overflow:hidden}.in{overflow:auto}.in::before{content:"";position:sticky;display:block;top:0;height:0;box-shadow:0 0 0 0}.lines b{font-size:27px}.bk{display:none}.tx{padding:24px 34px 34px}.tx h2{font-size:54px}.next{padding:20px 34px}.in.turn>*{animation:turn .4s}@keyframes turn{from{translate:18px 0}}}
+/* once the page has turned, the cover is taken away until it's needed again */
+@media(max-width:859.98px){.cv.gone{display:none}}
+@media(max-height:690px) and (max-width:859px){.lines a{padding:4px 0;min-height:48px}.lead b{font-size:30px}.lead{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
