@@ -17,8 +17,8 @@ const icons = {
   linkedin: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 7.8v.01M12 16v-5M12 13.4c0-3 4-3 4 0V16"/>' };
 const arrow = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>';
 
-mag.innerHTML = `<section class="cv" aria-label="The cover"><img alt="Kennedy Anderson">
-<div class="iss"><span>${esc(D.issue)}</span><button type="button" id="swap"></button></div>
+mag.innerHTML = `<section class="cv" aria-label="The cover"><img alt="Kennedy Anderson" src="${esc(D.cover.photo)}" style="object-position:${esc(D.cover.position)}">
+<div class="iss"><span>${esc(D.issue)}</span><a href="${url(D.corner)}">${esc(D.corner.name)}</a></div>
 <h1 aria-label="${esc(D.name)} Anderson, ${esc(D.role)}"><span>${esc(D.name)}</span></h1>
 <div class="low"><a class="lead" href="${url(D.main)}"><span><small>${esc(D.main.small)}</small><b>${esc(D.main.big)}</b></span>${arrow}</a>
 <nav class="lines" aria-label="Inside">${D.stories.map(s => `<a href="#${s.id}"><b>${esc(s.line)}</b><span>${esc(s.sub)}</span></a>`).join('')}</nav>
@@ -26,11 +26,7 @@ mag.innerHTML = `<section class="cv" aria-label="The cover"><img alt="Kennedy An
 <article class="in" aria-live="off"></article>`;
 const cv = $('.cv'), inn = $('.in');
 
-/* new photo, new issue */
-let c = 0;
-const cover = () => { const v = D.covers[c], i = $('.cv>img'); i.src = v.photo; i.style.objectPosition = v.position; cv.classList.toggle('dark', v.ink === 'dark'); $('#swap').textContent = `Cover ${c + 1} of ${D.covers.length}`; };
-$('#swap').addEventListener('click', () => { c = (c + 1) % D.covers.length; cv.classList.remove('new'); void cv.offsetWidth; cv.classList.add('new'); cover(); });
-cover();
+cv.classList.toggle('dark', D.cover.ink === 'dark');
 
 /* the name fills the cover, edge to edge */
 const h1 = $('h1'), fit = () => { if (!h1.clientWidth) return; h1.style.fontSize = '100px'; h1.style.fontSize = Math.min(150, 100 * h1.clientWidth / $('span', h1).offsetWidth) + 'px'; };

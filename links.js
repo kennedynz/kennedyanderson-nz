@@ -7,12 +7,11 @@ window.PAGE = {
   issue: "January 2027",
   role: "Founder and Creative Director",
 
-  // New photo, new issue. ink is the colour of the big name: "dark" on a pale photo, "light" on a dark one
-  covers: [
-    { photo: "img/cover-1.webp", ink: "dark", position: "50% 0%" },
-    { photo: "img/cover-2.webp", ink: "dark", position: "50% 0%" },
-    { photo: "img/twc.webp", ink: "dark", position: "82% 0%" }
-  ],
+  // The cover photo. ink is the colour of the big name: "dark" on a pale photo, "light" on a dark one
+  cover: { photo: "img/cover-1.webp", ink: "dark", position: "50% 0%" },
+
+  // The little link in the top corner
+  corner: { name: "My journal", link: "https://socialstostorefront.com/pages/notebook", tag: "journal" },
 
   // The big one on the cover
   main: { small: "My course opens in January", big: "Join the waitlist",
